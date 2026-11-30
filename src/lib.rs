@@ -92,4 +92,52 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(MatplotlibError::InvalidDpi(0))));
     }
+
+    #[test]
+    fn test_figure_grid_dimensions_preserved_aaa() {
+        // Arrange / Act
+        let f = MplFigure::new("f1", 2, 3, 100).unwrap();
+        // Assert
+        assert_eq!(f.rows, 2);
+        assert_eq!(f.cols, 3);
+        assert_eq!(f.dpi, 100);
+    }
+
+    #[test]
+    fn test_full_subplot_grid_accepted_aaa() {
+        // Arrange
+        let mut f = MplFigure::new("f2", 1, 2, 72).unwrap();
+        // Act
+        f.add_subplot(Subplot::new(PlotType::Line, "t", "x", "y")).unwrap();
+        f.add_subplot(Subplot::new(PlotType::Bar, "t2", "x", "y")).unwrap();
+        // Assert
+        assert_eq!(f.subplots.len(), 2);
+    }
+
+    #[test]
+    fn test_figure_not_found_error_aaa() {
+        // Arrange
+        let mgr = MatplotlibManager::new();
+        // Act / Assert
+        assert!(matches!(mgr.get_figure("ghost"), Err(MatplotlibError::FigureNotFound(_))));
+    }
+
+    #[test]
+    fn test_dpi_boundary_values_aaa() {
+        // Arrange / Act / Assert
+        assert!(MplFigure::new("f", 1, 1, 1200).is_ok());
+        assert!(matches!(MplFigure::new("f", 1, 1, 1201), Err(MatplotlibError::InvalidDpi(1201))));
+    }
+
+    #[test]
+    fn test_subplot_fields_preserved_aaa() {
+        // Arrange / Act
+        let s = Subplot::new(PlotType::Heatmap, "Title", "X", "Y");
+        // Assert
+        assert_eq!(s.title, "Title");
+        assert_eq!(s.xlabel, "X");
+        assert_eq!(s.ylabel, "Y");
+        assert_eq!(s.plot_type, PlotType::Heatmap);
+    }
+
 }
