@@ -1,6 +1,6 @@
 ---
 name: sigmaos-matplotlib-maintenance
-description: Maintain SigmaOS-matplotlib (system): Matplotlib figure and subplot management for SigmaOS
+description: "Maintain SigmaOS-matplotlib (system): Matplotlib figure and subplot management for SigmaOS"
 ---
 
 # SigmaOS-matplotlib Maintenance & Parity Skill
