@@ -6,7 +6,7 @@ Matplotlib figure and subplot management for SigmaOS
 
 SigmaOS-matplotlib is a SigmaOS component. **Category:** eda
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-matplotlib`
 
 **Depends on:** (none)
 

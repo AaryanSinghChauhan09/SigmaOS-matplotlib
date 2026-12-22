@@ -4,5 +4,9 @@ version = "0.1.0"
 category = "eda"
 description = "Matplotlib figure and subplot management for SigmaOS"
 
+[contract]
+provides = ["sigmaos-matplotlib"]
+depends_on = []
+
 [maturity]
 status = "implemented"
