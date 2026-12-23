@@ -9,4 +9,4 @@ provides = ["sigmaos-matplotlib"]
 depends_on = []
 
 [maturity]
-status = "implemented"
+status = "Implemented"
